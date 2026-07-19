@@ -1,0 +1,6 @@
+server:
+  port: 9090
+
+library:
+  name: Production Library
+  max-books: 1000

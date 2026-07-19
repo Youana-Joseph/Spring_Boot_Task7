@@ -1,0 +1,10 @@
+spring:
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+library:
+  name: Library Management System
+  max-books: 100
