@@ -6,15 +6,17 @@ public class Book {
     private String title;
     private String author;
     private String category;
+    private Boolean available;
 
     public Book() {
     }
 
-    public Book(Long id, String title, String author, String category) {
+    public Book(Long id, String title, String author, String category, Boolean available) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.category = category;
+        this.available = available;
     }
 
     public Long getId() {
@@ -49,13 +51,11 @@ public class Book {
         this.category = category;
     }
 
-    @Override
-    public String toString() {
-        return "Book{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", author='" + author + '\'' +
-                ", category='" + category + '\'' +
-                '}';
+    public Boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
     }
 }

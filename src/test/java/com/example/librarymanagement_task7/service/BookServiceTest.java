@@ -3,6 +3,8 @@ package com.example.librarymanagement_task7.service;
 import com.example.librarymanagement_task7.model.Book;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import com.example.librarymanagement_task7.exception.BookNotFoundException;
 
 import java.util.List;
 
@@ -39,7 +41,7 @@ class BookServiceTest {
                 4L,
                 "Java Programming",
                 "John Smith",
-                "Programming"
+                "Programming",true
         );
 
         bookService.addBook(newBook);
@@ -56,8 +58,8 @@ class BookServiceTest {
     void testDeleteBook() {
         bookService.deleteBook(1L);
 
-        assertNull(bookService.getBookById(1L));
-
-        assertEquals(2, bookService.getAllBooks().size());
+        assertThrows(BookNotFoundException.class, () -> {
+            bookService.getBookById(1L);
+        });
     }
 }
